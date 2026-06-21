@@ -2,6 +2,12 @@
 
 A self-hosted camera monitoring system that watches your own property and tells you what's actually worth knowing — not just "something moved," but "a person has been standing by your door for 10 seconds" versus "a car just drove past."
 
+
+## Screenshots
+
+![Login](docs/login.png)
+![Live event feed](docs/dash.png)
+
 ## Why this exists
 
 Most home camera setups give you either nothing (a live feed nobody actually watches) or everything (hours of footage you'd have to scrub through after the fact). This sits in between: a small computer vision service watches the feed, decides what's actually worth flagging, and logs it as a structured event you can glance at later.
@@ -13,18 +19,15 @@ It started as a way to learn Spring Boot properly while building something I'd a
 A Python service pulls frames from a camera stream and runs object detection (YOLOv8) on each one. Instead of treating every detection as its own event, it tracks presence over time — when something first appears, whether it sticks around long enough to count as "lingering" (10+ seconds by default), and when it leaves. Those state changes get sent to a Spring Boot backend, which stores them in PostgreSQL and serves them through a JWT-protected REST API. A React dashboard polls that API and shows a live feed of what's been seen.
 
 No video is stored or streamed to the backend — only small JSON events. That's a deliberate choice: if all you actually care about is "was someone at my door," you don't need to store and serve raw video to answer that.
+```
 [USB Camera] → mjpg-streamer (exposes camera as MJPEG stream over HTTP)
-
-↓
-
-Python service: YOLOv8 detection + presence state machine
-
-↓ (POSTs JSON events with JWT auth)
-
-Spring Boot backend → PostgreSQL
-
-↓
-
+                          ↓
+              Python service: YOLOv8 detection + presence state machine
+                          ↓ (POSTs JSON events with JWT auth)
+              Spring Boot backend → PostgreSQL
+                          ↓
+              React dashboard (live event feed)
+```
 React dashboard (live event feed)
 
 ## Stack
