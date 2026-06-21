@@ -7,6 +7,7 @@ from ultralytics import YOLO
 model = YOLO("yolov8n.pt")
 stream_url = "http://10.0.0.12:8090/?action=stream"
 cap = cv2.VideoCapture(stream_url)
+TOKEN = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc4MjA0NjgwNywiZXhwIjoxNzgyMTMzMjA3fQ.Ip3o7IsthTRw_9caxnoBAkeMEY6Q9bSK2yGersRHDgc"
 
 if not cap.isOpened():
     print("Could not open stream")
@@ -32,7 +33,12 @@ def send_event(object_class, event_type, confidence=None, duration_seconds=None)
         "durationSeconds": duration_seconds,
     }
     try:
-        response = requests.post(BACKEND_URL, json=payload, timeout=2)
+        response = requests.post(
+            BACKEND_URL,
+            json=payload,
+            headers={"Authorization": f"Bearer {TOKEN}"},
+            timeout=2,
+        )
         print(f"Sent: {event_type} {object_class} -> {response.status_code}")
     except requests.RequestException as e:
         print(f"Failed to send event: {e}")
