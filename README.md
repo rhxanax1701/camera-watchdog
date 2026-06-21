@@ -2,6 +2,7 @@
 
 A self-hosted camera monitoring system that watches your own property and tells you what's actually worth knowing — not just "something moved," but "a person has been standing by your door for 10 seconds" versus "a car just drove past."
 
+> **Status:** Working v1. Single camera tested, JWT auth and the full detection-to-dashboard pipeline confirmed working end to end. See [Known limitations](#known-limitations).
 
 ## Screenshots
 
@@ -144,3 +145,7 @@ Detection sensitivity and timing are adjustable at the top of `detector/test_det
 ## A note on privacy
 
 This is built to monitor property you own or have permission to monitor. It only stores detection metadata, not video or images. If you're setting this up yourself, be mindful of anyone who might be recorded without expecting it — neighbors, shared spaces, visitors — same consideration as any home security camera.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
