@@ -1,0 +1,8 @@
+detector/venv/
+detector/*.pt
+detector/__pycache__/
+backend/target/
+backend/.mvn/
+*.class
+.idea/
+*.iml
