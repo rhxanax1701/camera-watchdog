@@ -1,0 +1,14 @@
+[Unit]
+Description=MJPG Streamer Camera Feed
+After=network.target
+
+[Service]
+Type=simple
+Environment="LD_LIBRARY_PATH=/usr/local/lib/mjpg-streamer"
+ExecStart=/usr/local/bin/mjpg_streamer -i "input_uvc.so -d /dev/video0 -r 640x480 -f 15" -o "output_http.so -p 8090"
+Restart=always
+RestartSec=5
+User=YOUR_USERNAME
+
+[Install]
+WantedBy=multi-user.target

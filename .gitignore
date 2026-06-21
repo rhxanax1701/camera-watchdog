@@ -8,3 +8,4 @@ backend/.mvn/
 *.iml
 backend/.env
 detector/.env
+detector/__pycache__/
