@@ -6,3 +6,4 @@ backend/.mvn/
 *.class
 .idea/
 *.iml
+backend/.env
