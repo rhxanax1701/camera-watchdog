@@ -7,3 +7,4 @@ backend/.mvn/
 .idea/
 *.iml
 backend/.env
+detector/.env
