@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const api = axios.create({ baseURL: 'http://10.0.0.10:8082/api' })
+const api = axios.create({ baseURL: 'http://0.0.0.0:8082/api' })
 
 let token = null
 export function setToken(t) { token = t; api.defaults.headers.common['Authorization'] = `Bearer ${t}` }
